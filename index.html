@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sufi ❤️✨</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top left, #ffd6e7 0%, transparent 30%),
+        radial-gradient(circle at bottom right, #ffe8f2 0%, transparent 25%),
+        linear-gradient(135deg, #ff9fbc, #ffcce0, #fff0f6);
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.72);
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh) scale(0.8); opacity: 0; }
+      20% { opacity: 1; }
+      to { transform: translateY(-15vh) scale(1.3); opacity: 0; }
+    }
+
+    .card-wrap {
+      position: relative;
+      width: min(94vw, 430px);
+      z-index: 3;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9;
+      width: min(94vw, 430px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.28);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.45);
+      box-shadow: 0 10px 25px rgba(255,77,136,0.12);
+      color: #b03060;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .topbar small {
+      font-size: 13px;
+      color: #9b4d6c;
+      font-weight: 400;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      min-height: 640px;
+      border-radius: 34px;
+      background: rgba(255,255,255,0.20);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 25px 60px rgba(255,77,136,0.25);
+      overflow: hidden;
+    }
+
+    .page {
+      position: absolute;
+      inset: 0;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .page.hidden {
+      transform: translateX(110%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.72);
+      padding: 8px 16px;
+      border-radius: 999px;
+      color: #d63384;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .teddy {
+      font-size: 88px;
+      filter: drop-shadow(0 12px 20px rgba(0,0,0,0.12));
+      animation: teddyMove 2.6s ease-in-out infinite;
+      margin-top: 6px;
+    }
+
+    @keyframes teddyMove {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(-4deg); }
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      color: #b03060;
+      font-size: 26px;
+    }
+
+    p {
+      margin: 0;
+      text-align: center;
+      color: #7a3651;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #9b4d6c;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .swipe-area {
+      width: 100%;
+      background: rgba(255,255,255,0.58);
+      border-radius: 22px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
+    }
+
+    .swipe-track {
+      width: 100%;
+      height: 58px;
+      background: linear-gradient(90deg, #ffd4e4, #ffeef5);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #ffc2d6;
+    }
+
+    .swipe-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c04374;
+      font-size: 15px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .swipe-btn {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff5c93, #ff87ae);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: grab;
+      box-shadow: 0 10px 20px rgba(255, 92, 147, 0.35);
+      user-select: none;
+      z-index: 2;
+    }
+
+    .message-box {
+      width: 100%;
+      background: rgba(255,255,255,0.66);
+      border-radius: 26px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 10px 25px rgba(255, 105, 145, 0.12);
+    }
+
+    .line {
+      font-size: 17px;
+      text-align: center;
+      color: #b03060;
+      font-weight: bold;
+    }
+
+    .small {
+      font-size: 14px;
+      color: #8d4965;
+      text-align: center;
+    }
+
+    .footer-hearts {
+      font-size: 22px;
+      letter-spacing: 8px;
+      text-align: center;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      animation: blink 1.8s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes blink {
+      0%,100% { transform: scale(0.4); opacity: 0.2; }
+      50% { transform: scale(1.3); opacity: 1; }
+    }
+
+    .heart-rain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 8;
+    }
+
+    .rain-heart {
+      position: absolute;
+      top: -10vh;
+      font-size: 20px;
+      animation: rainFall linear forwards;
+    }
+
+    @keyframes rainFall {
+      from { transform: translateY(0) rotate(0deg); opacity: 1; }
+      to { transform: translateY(120vh) rotate(25deg); opacity: 0; }
+    }
+
+    .burst-heart {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 10;
+      transition: transform 0.7s ease, opacity 0.7s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkle" style="top:12%; left:18%; animation-delay:0s"></div>
+  <div class="sparkle" style="top:20%; right:16%; animation-delay:0.6s"></div>
+  <div class="sparkle" style="bottom:18%; left:14%; animation-delay:1.1s"></div>
+  <div class="sparkle" style="bottom:14%; right:18%; animation-delay:0.3s"></div>
+
+  <div class="heart-rain" id="heartRain"></div>
+
+  <div class="topbar">
+    <div>Sufi ❤️✨</div>
+    <small>from Aditya 💌</small>
+  </div>
+
+  <div class="card-wrap">
+    <div class="card">
+      <section class="page" id="page1">
+        <div class="badge">Welcome Sufi ❤️✨</div>
+        <div class="teddy">🧸💗</div>
+        <div>
+          <h1>A tiny cute website</h1>
+          <p style="margin-top:12px;">Bas tumhare liye banaya hai… thoda sa sweet, thoda sa cute, aur thoda sa dil se. ✨</p>
+        </div>
+        <div class="message-box">
+          <p class="small">Open it slowly, swipe it gently, aur last tak dekhna 💖</p>
+          <div class="footer-hearts">🧸 💗 ✨ 💌</div>
+        </div>
+        <div class="swipe-area">
+          <div class="swipe-track">
+            <div class="swipe-text">Swipe to enter ✨💗✨</div>
+            <div class="swipe-btn">❤</div>
+          </div>
+          <div class="hint">Swipe right gently →</div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="page2">
+        <div class="badge">Question 1 🍫</div>
+        <div class="teddy">🧸</div>
+        <div class="message-box">
+          <div class="line">Random question 😄</div>
+          <p class="small">Tumhe sabse zyada kya khana pasand hai?</p>
+          <div class="footer-hearts">🍕 Pizza</div>
+          <div class="footer-hearts">🍫 Chocolate</div>
+        </div>
+        <div class="swipe-area">
+          <div class="swipe-track">
+            <div class="swipe-text">Swipe to continue 💗</div>
+            <div class="swipe-btn">❤</div>
+          </div>
+          <div class="hint">Swipe right gently →</div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="page3">
+        <div class="badge">Question 2 ✨</div>
+        <div class="teddy">🧸💖</div>
+        <div class="message-box">
+          <div class="line">Aur ek question…</div>
+          <p class="small">Free time me tumhe kya karna pasand hai?</p>
+          <div class="footer-hearts">🎧 Music</div>
+          <div class="footer-hearts">📱 Reels</div>
+        </div>
+        <div class="swipe-area">
+          <div class="swipe-track">
+            <div class="swipe-text">Swipe to continue 💞</div>
+            <div class="swipe-btn">❤</div>
+          </div>
+          <div class="hint">Swipe right gently →</div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="page4">
+        <div class="badge">Message 💌</div>
+        <div>
+          <div class="line" style="margin-bottom:14px;">Sufi, ek baat bolu…</div>
+          <p class="small">Tumhari smile bohot cute hai 🌸</p>
+          <p class="small">Tumhari vibe bhi bohot sweet lagti hai ✨</p>
+          <p class="small">Bas itna hi kehna tha…</p>
+        </div>
+        <div class="teddy">🧸💖</div>
+        <div class="message-box">
+          <div class="footer-hearts">💗 💖 💘</div>
+          <p class="small">– Aditya</p>
+        </div>
+        <div class="swipe-area">
+          <div class="swipe-track">
+            <div class="swipe-text">Swipe for final touch 💌</div>
+            <div class="swipe-btn">❤</div>
+          </div>
+          <div class="hint">Swipe right gently →</div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="page5">
+        <div class="badge">Made specially for Sufi ❤️✨</div>
+        <div>
+          <div class="line" style="margin-bottom:14px;">Tum bohot pyari ho 💗</div>
+          <p class="small">Ye chota sa page sirf tumhare liye banaya gaya hai. ✨</p>
+        </div>
+        <div class="teddy">🧸💖</div>
+        <div class="message-box">
+          <div class="footer-hearts">💗 💖 💘 💞</div>
+          <p class="small">– Aditya</p>
+        </div>
+        <div class="swipe-area">
+          <div class="swipe-track" style="height:50px;">
+            <div class="swipe-text">The end ✨</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    for (let i = 0; i < 26; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = ['❤', '💖', '💗', '💕'][Math.floor(Math.random() * 4)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (6 + Math.random() * 5) + 's';
+      heart.style.animationDelay = Math.random() * 5 + 's';
+      heart.style.fontSize = (14 + Math.random() * 24) + 'px';
+      document.body.appendChild(heart);
+    }
+
+    const pages = Array.from(document.querySelectorAll('.page'));
+    const allSwipeBtns = Array.from(document.querySelectorAll('.swipe-btn'));
+    const heartRain = document.getElementById('heartRain');
+
+    let pageIndex = 0;
+    let dragging = false;
+    let activeBtn = null;
+    let startX = 0;
+    let startLeft = 5;
+    let maxX = 0;
+
+    function getMaxFor(btn) {
+      const track = btn.parentElement;
+      return track.clientWidth - btn.clientWidth - 10;
+    }
+
+    function createHeartRain() {
+      for (let i = 0; i < 22; i++) {
+        const item = document.createElement('div');
+        item.className = 'rain-heart';
+        item.textContent = ['💗','💖','💕','✨','❤️'][Math.floor(Math.random() * 5)];
+        item.style.left = Math.random() * 100 + 'vw';
+        item.style.animationDuration = (2 + Math.random() * 2) + 's';
+        item.style.fontSize = (16 + Math.random() * 18) + 'px';
+        heartRain.appendChild(item);
+        setTimeout(() => item.remove(), 4500);
+      }
+    }
+
+    function heartBurst() {
+      for (let i = 0; i < 10; i++) {
+        const h = document.createElement('div');
+        h.className = 'burst-heart';
+        h.textContent = ['💖','💗','✨'][Math.floor(Math.random() * 3)];
+        h.style.fontSize = (18 + Math.random() * 12) + 'px';
+        document.body.appendChild(h);
+        const x = (Math.random() - 0.5) * 180;
+        const y = (Math.random() - 0.5) * 180;
+        setTimeout(() => {
+          h.style.transform = `translate(${x}px, ${y}px) scale(${0.6 + Math.random()})`;
+          h.style.opacity = '0';
+        }, 10);
+        setTimeout(() => h.remove(), 800);
+      }
+    }
+
+    function resetAllButtons() {
+      allSwipeBtns.forEach(btn => {
+        btn.style.left = '5px';
+      });
+    }
+
+    function nextPage() {
+      createHeartRain();
+      heartBurst();
+
+      if (pageIndex < pages.length - 1) {
+        pages[pageIndex].classList.add('hidden');
+        pageIndex += 1;
+        pages[pageIndex].classList.remove('hidden');
+
+        if (pageIndex === pages.length - 1) {
+          setTimeout(createHeartRain, 400);
+        }
+      }
+
+      resetAllButtons();
+    }
+
+    function startDrag(e) {
+      activeBtn = e.currentTarget;
+      dragging = true;
+      startX = e.touches ? e.touches[0].clientX : e.clientX;
+      startLeft = parseFloat(activeBtn.style.left || '5');
+      maxX = getMaxFor(activeBtn);
+    }
+
+    function moveDrag(e) {
+      if (!dragging || !activeBtn) return;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      let newLeft = startLeft + (clientX - startX);
+      if (newLeft < 5) newLeft = 5;
+      if (newLeft > maxX + 5) newLeft = maxX + 5;
+      activeBtn.style.left = newLeft + 'px';
+    }
+
+    function endDrag() {
+      if (!dragging || !activeBtn) return;
+      const currentLeft = parseFloat(activeBtn.style.left || '5');
+      dragging = false;
+
+      if (currentLeft > maxX * 0.82) {
+        activeBtn.style.left = (maxX + 5) + 'px';
+        setTimeout(nextPage, 150);
+      } else {
+        activeBtn.style.left = '5px';
+      }
+
+      activeBtn = null;
+    }
+
+    allSwipeBtns.forEach(btn => {
+      btn.addEventListener('mousedown', startDrag);
+      btn.addEventListener('touchstart', startDrag, { passive: true });
+    });
+
+    window.addEventListener('mousemove', moveDrag);
+    window.addEventListener('mouseup', endDrag);
+    window.addEventListener('touchmove', moveDrag, { passive: true });
+    window.addEventListener('touchend', endDrag);
+  </script>
+</body>
+</html>
